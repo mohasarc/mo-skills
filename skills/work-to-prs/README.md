@@ -1,8 +1,6 @@
 # work-to-prs
 
-Current workflow version: **2.0.0**.
-
-The version is published as Agent Skills `metadata.version`. Skills.sh installs and updates from repository source; this metadata identifies the workflow release but does not provide registry-style version selection.
+The workflow version is `metadata.version` in `SKILL.md`, bumped with every change to this folder: patch for wording, minor for new or changed behavior, major when an existing `config.md` stops working. Skills.sh installs and updates from repository source, so the version identifies a release but can't select one. Compare it against an installed or vendored copy to tell whether that copy is behind.
 
 Hand the agent a work item, get back reviewed, ready-to-publish PRs. The pipeline: a planner and a private companion agent research the codebase and interview each other until the design is settled, the work is broken into single-concern TDD phases, each phase is implemented by a fresh agent under strict commit rules and gated by a fresh strict reviewer, a grouper decides from the real diff where each PR ends, and everything lands as local branches plus markdown artifacts. Nothing is pushed or published until you explicitly say so.
 
