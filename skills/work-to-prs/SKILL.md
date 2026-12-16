@@ -57,11 +57,15 @@ Run folder name: `<tracker-ref>-<slug>` when a tracker ref exists, otherwise a s
 
 ### Branches and PR groups
 
-PR boundaries are not planned. Phases land on a working part branch; after each phase passes review, the grouper decides from the real diff whether the PR ends there.
+PR boundaries are not planned. Phases land on a working part branch; after each phase, the grouper decides from the real diff whether the PR ends there.
 
 - Part branches follow the configured or repository branch convention; otherwise `agent/<run>-part-<nn>`. The first part bases on the integration SHA; every next part bases on the previous part's head, so parts form a stack and target the preceding part branch.
 - While a part is open its name has no slug. On `CUT` the orchestrator renames it `…-part-<nn>-<slug>` and records the row in run config: phases, branch, base, target, head SHA, title, artifact folder.
 - An explicit user split (recorded in run config) is passed to the grouper as a constraint.
+
+### Review cadence
+
+Config's Review section sets cadence and round limits. The steps below describe the default: review every phase, with the round limits in steps 5–6. With per-PR cadence, skip steps 3–6 and go straight to grouping. On `CUT` / `CUT_AT`, review the closed part's whole range before `describe`, using the same reviewer gates and fix rules. A non-final part follows the non-final round limit, and its carry-forward findings go to the next part's first phase. The final part follows the final-phase rule.
 
 ### Each phase
 

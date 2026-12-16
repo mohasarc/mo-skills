@@ -23,7 +23,8 @@ Where run output lives (brief, plan, dialogue, reviews, completion notes, propos
 - Retention: keep everything.
 
 ## Review
-How long phase review continues.
+When review runs and how long it continues.
+- Cadence: review each phase. (alternative: review once per PR, over the whole range, when the grouper cuts it)
 - Every phase except the final phase gets at most two reviewer rounds: the initial review and one re-review.
 - Material findings remaining after round two carry into the next phase.
 - The final phase has no review-round limit and must pass with all carried findings resolved.
