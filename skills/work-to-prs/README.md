@@ -25,6 +25,8 @@ work-to-prs resume <run-folder>    # continue an interrupted run
 work-to-prs publish <run-folder>   # push and open PRs per your config
 ```
 
+Feedback you give on a handed-off run goes to a fresh implementer, which amends the affected part's commits. No reviewer runs on it, since you're the reviewer.
+
 ## Configure
 
 Edit `config.md` beside `SKILL.md`. It ships with working defaults; every line is a plain-sentence rule the agents follow. The sections:

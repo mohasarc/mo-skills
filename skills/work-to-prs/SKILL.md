@@ -33,7 +33,7 @@ Input access and optional tooling come from the project, not this skill. Use wha
 
 Spawn subagents natively through the harness, passing the role's runbook file and the model hint from config's Models section. Unset hints mean harness default; an unavailable hint falls back to default and is noted in the handoff. If the harness cannot spawn subagents, play the roles sequentially in one context and disclose the lost context isolation in the handoff.
 
-Roles: planner (+ companion), implementer, reviewer, grouper. Each spawn is fresh; only the implementer is resumed, and only for review fixes within its phase.
+Roles: planner (+ companion), implementer, reviewer, grouper. Each spawn is fresh; only the implementer is resumed, and only for review fixes within its phase. After handoff, human feedback replaces the reviewer (see Handoff).
 
 ## Boundaries
 
@@ -87,6 +87,8 @@ On `CUT` / `CUT_AT`: rename the part branch with the grouper's slug, create the 
 Report every part's branch, target, head SHA, phases, checks, verdicts, carry-forward state, and artifact paths. End with the exact `work-to-prs publish <run-folder>` command.
 
 `resume` validates all saved branch/base/head state, starts a fresh implementer at the incomplete phase on the open part branch, and preserves artifacts. It never guesses state.
+
+Human feedback on a handed-off run is a direct review, so it skips the reviewer. For each affected part, spawn a fresh implementer with the feedback and the part's range; it amends that part's commits under the commit rules. Rebase later parts onto the new head. Spawn a fresh grouper in `describe` mode when the change alters what the part's description says. Record the new head SHAs as approved in run config.
 
 `publish` runs only on the explicit command, unless config's Publication timing says per-part. For each closed part bottom-to-top: validate clean state, the exact approved SHA, and an empty carry-forward list; push the branch, then execute the configured publication behavior (draft PRs, ready PRs, or push only) from saved title/body and target. If the description references local image or video paths, pass each to `gh pr create` / `gh pr edit` via `--attach`, which uploads the file and rewrites the local-path reference to the hosted URL; if the installed gh lacks `--attach`, replace each reference with a placeholder naming the image and its slot (e.g. `<!-- upload visuals/phase-02-checkout.png here -->`), and tell the human in the handoff to replace the placeholders by uploading the files from that part's `visuals/` folder. Do not publish drifted branches, open parts, fundamentally blocked work, or parts with review debt.
 
