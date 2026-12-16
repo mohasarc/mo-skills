@@ -42,6 +42,7 @@ Repo facts. Discovered from repo docs when unset; the agent asks before writing 
 
 ## Capabilities
 Tools agents may use when configured.
+- Work descriptions: the describe-work skill, for phase completion notes and PR descriptions
 - Code navigation: none
 - Video links: none
 

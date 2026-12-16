@@ -38,21 +38,20 @@ Edit `config.md` beside `SKILL.md`. It ships with working defaults; every line i
 - Runs — where run output lives and whether to keep it. Default: keep everything.
 - PR size — commit and line budget per PR. The grouper cuts to it; the planner slices larger phases so a PR can end mid-phase. Defaults to ~10 commits and ~500 lines, ceiling 20 commits. Strictness says how far past the ceiling a range may go and when.
 - Conventions — integration branch, branch naming, verification commands. Left on "discover", the agent reads your repo docs and asks before recording what it found.
-- Capabilities — optional tools agents may use, all off by default.
+- Capabilities — optional tools agents may use. Work descriptions defaults to describe-work; the rest are off. A named tool that isn't installed is skipped and reported in the handoff.
 - Extra guidance — freeform project rules passed verbatim to every agent. Rules here override the workflow's defaults, so this is also where you relax core behavior (e.g. drop TDD) if you must.
 
 ## Suggested third-party tools
 
 None required. If installed and named in config, agents use them:
 
+- [describe-work](https://github.com/mohasarc/mo-skills) — phase completion notes and PR descriptions, for the Work descriptions capability.
 - [linear-read](https://github.com/mohasarc/mo-skills) — Linear issue access, for the Reading work items section.
 - [loom-watch](https://github.com/mohasarc/mo-skills) — Loom transcripts and frames, for the Video links capability.
 
 Any equivalent tool works; the config sentence just has to name it.
 
 ## Requirements
-
-Install `describe-work` alongside this skill. Implementers use it for phase completion notes; groupers use it for PR descriptions.
 
 Works on any agent harness that can load markdown skills. Harnesses that can spawn subagents get the full design: isolated planner/companion dialogue and fresh implementer/reviewer/grouper contexts per phase. Harnesses without subagents degrade to playing the roles sequentially in one context; the run still completes and the handoff report discloses the lost isolation.
 

@@ -27,7 +27,7 @@ Never infer `publish` from an implementation request. Before doing anything, `pu
 
 ## Capabilities
 
-Input access and optional tooling come from the project, not this skill. Use what `config.md` names: tracker access (project skill, MCP, or CLI), code navigation, video links. If input references a tracker and no access method is configured or discoverable, stop with a clear report. Treat the tracker as read-only unless config says otherwise.
+Input access and optional tooling come from the project, not this skill. Use what `config.md` names: tracker access (project skill, MCP, or CLI), work descriptions, code navigation, video links. If input references a tracker and no access method is configured or discoverable, stop with a clear report. Any other named capability that isn't installed is skipped, and the handoff says so. Treat the tracker as read-only unless config says otherwise.
 
 ## Agents
 
@@ -108,4 +108,4 @@ runs/<run>/
     visuals/<phase-nn>-<name>.png
 ```
 
-`grouping-<nn>.md` holds the grouper's `decide` return after phase `<nn>`. `visuals/` holds uncommitted screenshots referenced by local path until publish attaches them. Retention follows config's Runs section; default keep everything. Completion notes use the describe-work skill; [implementer.md](implementer.md) defines the required handoff records.
+`grouping-<nn>.md` holds the grouper's `decide` return after phase `<nn>`. `visuals/` holds uncommitted screenshots referenced by local path until publish attaches them. Retention follows config's Runs section; default keep everything. Completion notes use the configured work-descriptions capability; [implementer.md](implementer.md) defines the required handoff records.
