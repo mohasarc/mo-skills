@@ -23,7 +23,7 @@ Never infer `publish` from an implementation request. Before doing anything, `pu
 
 ## Config
 
-`config.md` beside this file is the project rules file. Read it at preflight. Its Extra guidance rules pass verbatim to every agent. For unset Conventions values, discover from repository docs; after a successful run, offer to record discovered values into `config.md` and write only after the user agrees.
+`config.md` beside this file is the project rules file. `config.local.md` beside it, git-ignored and optional, holds one person's overrides in the same sections. Read both at preflight. A local line replaces the project line with the same label; local Extra guidance is added after the project's. Every later mention of `config.md` means this merged result. Its Extra guidance rules pass verbatim to every agent. For unset Conventions values, discover from repository docs; after a successful run, offer to record discovered values into `config.md` and write only after the user agrees.
 
 ## Capabilities
 

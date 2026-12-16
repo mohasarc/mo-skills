@@ -29,7 +29,7 @@ Feedback you give on a handed-off run goes to a fresh implementer, which amends 
 
 ## Configure
 
-Edit `config.md` beside `SKILL.md`. It ships with working defaults; every line is a plain-sentence rule the agents follow. The sections:
+Edit `config.md` beside `SKILL.md`. It ships with working defaults; every line is a plain-sentence rule the agents follow. When the skill is committed to a shared repo, `config.md` holds the team's rules. Each person can add a git-ignored `config.local.md` with the same sections, containing only the lines they want to change. A local line replaces the shared line with the same label (e.g. `- Planner: opus`), and local Extra guidance adds to the shared list. The sections:
 
 - Reading work items — how input becomes a brief. Default: plain text is the work description. Point it at your tracker, e.g. "Use the linear-read skill for Linear IDs and URLs. Tracker is read-only."
 - Models — model per agent role (planner, companion, implementer, reviewer, grouper), e.g. "Planner: opus". Unset roles use the harness default.
@@ -55,4 +55,4 @@ Any equivalent tool works; the config sentence just has to name it.
 
 Works on any agent harness that can load markdown skills. Harnesses that can spawn subagents get the full design: isolated planner/companion dialogue and fresh implementer/reviewer/grouper contexts per phase. Harnesses without subagents degrade to playing the roles sequentially in one context; the run still completes and the handoff report discloses the lost isolation.
 
-Note: reinstalling or updating the skill can overwrite your edited `config.md`. Diff and carry your rules over after an update.
+Note: reinstalling or updating the skill can overwrite your edited `config.md`. Diff and carry your rules over after an update. `config.local.md` isn't part of the skill, so updates leave it alone.
