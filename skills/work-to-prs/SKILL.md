@@ -2,7 +2,7 @@
 name: work-to-prs
 description: Take any work item — tracker issue, URL, or plain text — through private two-agent planning, phased TDD implementation, strict per-phase review, diff-driven PR grouping, local PR artifacts, and explicit configurable publication. Use when the user wants a work item implemented end to end, wants PR proposals prepared, or asks to resume or publish from this workflow.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Work to PRs
@@ -23,17 +23,17 @@ Never infer `publish` from an implementation request. Before doing anything, `pu
 
 ## Config
 
-`config.md` beside this file is the project rules file. Read it at preflight. Its Extra guidance rules pass verbatim to every agent. For unset Conventions values, discover from repository docs; after a successful run, offer to record discovered values into `config.md` and write only after the user agrees.
+`config.md` beside this file is the project rules file. `config.local.md` beside it, git-ignored and optional, holds one person's overrides in the same sections. Read both at preflight. A local line replaces the project line with the same label; local Extra guidance is added after the project's. Every later mention of `config.md` means this merged result. Its Extra guidance rules pass verbatim to every agent. For unset Conventions values, discover from repository docs; after a successful run, offer to record discovered values into `config.md` and write only after the user agrees.
 
 ## Capabilities
 
-Input access and optional tooling come from the project, not this skill. Use what `config.md` names: tracker access (project skill, MCP, or CLI), code navigation, video links. If input references a tracker and no access method is configured or discoverable, stop with a clear report. Treat the tracker as read-only unless config says otherwise.
+Input access and optional tooling come from the project, not this skill. Use what `config.md` names: tracker access (project skill, MCP, or CLI), work descriptions, code navigation, video links. If input references a tracker and no access method is configured or discoverable, stop with a clear report. Any other named capability that isn't installed is skipped, and the handoff says so. Treat the tracker as read-only unless config says otherwise.
 
 ## Agents
 
 Spawn subagents natively through the harness, passing the role's runbook file and the model hint from config's Models section. Unset hints mean harness default; an unavailable hint falls back to default and is noted in the handoff. If the harness cannot spawn subagents, play the roles sequentially in one context and disclose the lost context isolation in the handoff.
 
-Roles: planner (+ companion), implementer, reviewer, grouper. Each spawn is fresh; only the implementer is resumed, and only for review fixes within its phase.
+Roles: planner (+ companion), implementer, reviewer, grouper. Each spawn is fresh; only the implementer is resumed, and only for review fixes within its phase. After handoff, human feedback replaces the reviewer (see Handoff).
 
 ## Boundaries
 
@@ -57,11 +57,15 @@ Run folder name: `<tracker-ref>-<slug>` when a tracker ref exists, otherwise a s
 
 ### Branches and PR groups
 
-PR boundaries are not planned. Phases land on a working part branch; after each phase passes review, the grouper decides from the real diff whether the PR ends there.
+PR boundaries are not planned. Phases land on a working part branch; after each phase, the grouper decides from the real diff whether the PR ends there.
 
 - Part branches follow the configured or repository branch convention; otherwise `agent/<run>-part-<nn>`. The first part bases on the integration SHA; every next part bases on the previous part's head, so parts form a stack and target the preceding part branch.
 - While a part is open its name has no slug. On `CUT` the orchestrator renames it `…-part-<nn>-<slug>` and records the row in run config: phases, branch, base, target, head SHA, title, artifact folder.
 - An explicit user split (recorded in run config) is passed to the grouper as a constraint.
+
+### Review cadence
+
+Config's Review section sets cadence and round limits. The steps below describe the default: review every phase, with the round limits in steps 5–6. With per-PR cadence, skip steps 3–6 and go straight to grouping. On `CUT` / `CUT_AT`, review the closed part's whole range before `describe`, using the same reviewer gates and fix rules. A non-final part follows the non-final round limit, and its carry-forward findings go to the next part's first phase. The final part follows the final-phase rule.
 
 ### Each phase
 
@@ -88,6 +92,8 @@ Report every part's branch, target, head SHA, phases, checks, verdicts, carry-fo
 
 `resume` validates all saved branch/base/head state, starts a fresh implementer at the incomplete phase on the open part branch, and preserves artifacts. It never guesses state.
 
+Human feedback on a handed-off run is a direct review, so it skips the reviewer. For each affected part, spawn a fresh implementer with the feedback and the part's range; it amends that part's commits under the commit rules. Rebase later parts onto the new head. Spawn a fresh grouper in `describe` mode when the change alters what the part's description says. Record the new head SHAs as approved in run config.
+
 `publish` runs only on the explicit command, unless config's Publication timing says per-part. For each closed part bottom-to-top: validate clean state, the exact approved SHA, and an empty carry-forward list; push the branch, then execute the configured publication behavior (draft PRs, ready PRs, or push only) from saved title/body and target. If the description references local image or video paths, pass each to `gh pr create` / `gh pr edit` via `--attach`, which uploads the file and rewrites the local-path reference to the hosted URL; if the installed gh lacks `--attach`, replace each reference with a placeholder naming the image and its slot (e.g. `<!-- upload visuals/phase-02-checkout.png here -->`), and tell the human in the handoff to replace the placeholders by uploading the files from that part's `visuals/` folder. Do not publish drifted branches, open parts, fundamentally blocked work, or parts with review debt.
 
 ## Artifacts
@@ -106,4 +112,4 @@ runs/<run>/
     visuals/<phase-nn>-<name>.png
 ```
 
-`grouping-<nn>.md` holds the grouper's `decide` return after phase `<nn>`. `visuals/` holds uncommitted screenshots referenced by local path until publish attaches them. Retention follows config's Runs section; default keep everything. Completion notes use the describe-work skill; [implementer.md](implementer.md) defines the required handoff records.
+`grouping-<nn>.md` holds the grouper's `decide` return after phase `<nn>`. `visuals/` holds uncommitted screenshots referenced by local path until publish attaches them. Retention follows config's Runs section; default keep everything. Completion notes use the configured work-descriptions capability; [implementer.md](implementer.md) defines the required handoff records.
